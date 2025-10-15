@@ -1,0 +1,41 @@
+  version: '3.5'
+
+  services:
+    postgres_putripuspita:
+      container_name: postgres_putripuspita
+      image: postgres:12
+      env_file:
+        - docker-postgres.env
+      environment:
+        PGDATA: /data/postgres
+      volumes:
+        - postgres:/data/postgres
+      ports:
+        - "22111:5432"
+      networks:
+        - postgres
+      restart: unless-stopped
+    
+    pgadmin_putripuspita:
+      container_name: pgadmin_putripuspita
+      image: dpage/pgadmin4:latest
+      environment:
+        PGADMIN_DEFAULT_EMAIL: putri@gmail.com
+        PGADMIN_DEFAULT_PASSWORD: putri123
+        PGADMIN_CONFIG_SERVER_MODE: 'False'
+      volumes:
+        - pgadmin:/var/lib/pgadmin
+
+      ports:
+        - "44111:80"
+      networks:
+        - postgres
+      restart: unless-stopped
+
+  networks:
+    postgres:
+      driver: bridge
+
+  volumes:
+      postgres:
+      pgadmin:
